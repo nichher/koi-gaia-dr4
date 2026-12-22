@@ -1,5 +1,7 @@
 # Kepler candidates in the unstable period range of Gaia DR4 binaries
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25536102-blue)](https://doi.org/10.5281/zenodo.25536102)
+
 NASA's cumulative KOI table still lists these 19 Kepler signals as planet candidates. Gaia DR4 shows that each host is a binary star, and that the candidate's period falls where a planet should not last: too long to stay with one star, too short to circle both. If the Gaia orbits are right, these signals are unlikely to be planets of either star in the binary.
 
 **What this does not show.** The result depends on the Gaia orbits being right and complete. Even then a signal could be a transit on a third star or a false alarm, and this work does not say which. Planets starting on circular orbits and at eccentricities 0.2, 0.4 and 0.6 were tested, nothing else. No confirmed Kepler planet has a host with a usable Gaia orbit, so there is no positive control. Eight of the 19 had already been rejected or set aside by Lissauer et al. (2024).
