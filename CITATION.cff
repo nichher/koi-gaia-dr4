@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "If you use this list or code, please cite it."
+title: "Kepler candidates in the unstable period range of Gaia DR4 binaries"
+authors:
+  - family-names: Hernandez
+    given-names: Nicholas
+    orcid: "https://orcid.org/0009-0006-0642-0016"
+date-released: 2026-12-22
+license: MIT
+repository-code: "https://github.com/nichher/koi-gaia-dr4"
