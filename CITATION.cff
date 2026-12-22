@@ -1,6 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this list or code, please cite it."
 title: "Kepler candidates in the unstable period range of Gaia DR4 binaries"
+version: "1.1.0"
 authors:
   - family-names: Hernandez
     given-names: Nicholas

@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1 (proposed 2026-12-22, not released)
+## 1.1.0 (2026-12-22)
 The list of 19 is unchanged. A full rerun gave identical orbit fits, limits, survivor counts and velocity tests on the same machine.
 
 ### Corrected
