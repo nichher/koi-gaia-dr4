@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Own orbit fits to Gaia DR4 epoch astrometry, and an independent test with RVS epoch velocities.
-Usage: python3 -I epoch_fit.py NOTEDIR   (reads data/ids.txt, data/epoch; writes data/fit/<sid>.json, posterior .npy)
+Usage: python3 -I epoch_fit.py REPODIR   (reads data/ids.txt, data/epoch; writes data/fit/<sid>.json, posterior .npy)
 Astrometry model: 5 single-star terms + 4 Thiele-Innes terms (linear) on a grid in (P,e,phase), then simplex refinement.
 Errors are scaled so the best orbit has reduced chi2 = 1 (only if > 1). Posterior: Metropolis in (lnP, e, phase) with linear terms profiled."""
 import csv, json, math, os, sys

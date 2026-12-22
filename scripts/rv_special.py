@@ -1,4 +1,4 @@
-"""python3 -I rv7938.py NOTEDIR : KOI-7938 with DR4 catalogue P,e ; KOI-6108 outer orbit after inner-pair removal, permutation test"""
+"""python3 -I rv_special.py REPODIR : KOI-7938 with DR4 catalogue P,e ; KOI-6108 outer orbit after inner-pair removal, permutation test on normalised residuals (rvtest.py shuffles velocity and error together)"""
 import sys,csv,json,math,numpy as np
 N=sys.argv[1]; exec(open(N+'/scripts/epoch_fit.py').read().split("for line in open(os.path.join(D, 'ids.txt'))")[0])
 def test(t,v,s,g,M0,n=20000,seed=3):

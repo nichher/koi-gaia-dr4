@@ -1,5 +1,7 @@
-"""python3 -I context.py NOTEDIR : census of all KOIs on DR4-orbit hosts. Quality: Orbital/AstroSpectroSB1 sig>=10, gof<15 ; SB1/SB2 sig>=10. Period-match = 2% of P_b or P_b/2.
-HW99 with factor 1.64 in period on S-type and 0.46 on P-type limits (conservative), nominal also given."""
+"""python3 -I select_orbits.py REPODIR : census of all KOIs whose host has a DR4 orbit -> data/selection_all.csv, data/selection_candidates.csv
+Usable orbit: Orbital/AstroSpectroSB1 with significance >= 10 and gof < 15; SB1/SB2 with significance >= 10; eclipsing solution types with no cut (they only occur on false positives).
+Period match = within 2% of P_b, P_b/2 or 2 P_b. zone: match; forb_cons and forb_nom = between the nominal Holman & Wiegert limits at catalogue values
+(forb_cons: also beyond 1.64 x and below 0.46 x those limits, a label that the final list does not use); allowed. The final list is made by list_rule.py."""
 import csv,sys,math,collections,json
 import numpy as np
 N=sys.argv[1]
@@ -7,17 +9,16 @@ def fl(x):
     try: v=float(x); return v if math.isfinite(v) else None
     except: return None
 koi=collections.defaultdict(list)
-for r in csv.DictReader(open(N+'/../data/koi_cum.csv')): koi[r['kepid']].append(r)
+for r in csv.DictReader(open(N+'/data/selection/koi.csv')): koi[r['kepid']].append(r)
 host={}
-for r in csv.DictReader(open(N+'/../data/hosts_dr4.csv')): host.setdefault(r['source_id'],r['kepid'])
-sup={r['kepid']:r for r in csv.DictReader(open(N+'/../verify/dl_nea/ks_sup.csv'))}
+for r in csv.DictReader(open(N+'/data/selection/hosts.csv')): host.setdefault(r['source_id'],r['kepid'])
 mas=collections.defaultdict(list)
-for r in csv.DictReader(open(N+'/data/hosts_nss_masses.csv')): mas[r['source_id']].append(r)
+for r in csv.DictReader(open(N+'/data/selection/nss_masses.csv')): mas[r['source_id']].append(r)
 aS=lambda mu,e:max(1e-4,.464-.380*mu-.631*e+.586*mu*e+.150*e*e-.198*mu*e*e)
 aP=lambda mu,e:1.6+5.1*e-2.22*e*e+4.12*mu-4.27*e*mu-5.09*mu*mu+4.61*(e*mu)**2
 rows=[]
 for tab in('nss_two_body_orbit','nss_two_body_orbit_supp'):
-  for r in csv.DictReader(open(f'{N}/data/hosts_{tab}.csv')):
+  for r in csv.DictReader(open(f'{N}/data/selection/{tab}.csv')):
     st=r['solution_type']; P=fl(r['period']); sig=fl(r['significance']) or 0; g=fl(r['gof'])
     if not P: continue
     e=min(fl(r['eccentricity']) or 0,.95)
@@ -35,7 +36,8 @@ for tab in('nss_two_body_orbit','nss_two_body_orbit_supp'):
         p=float(k['koi_period']); match=min(abs(p/P-1),abs(2*p/P-1),abs(p/2/P-1))<.02
         z='match' if match else 'forb_cons' if 1.64*PS<p<max(.46*PP,P*(1+e)**1.5) else 'forb_nom' if PS<p<PP else 'allowed'
         rows.append(dict(kepid=kid,koi=k['kepoi_name'],name=k['kepler_name'],disp=k['koi_disposition'],P_koi=p,score=k['koi_score'],snr=k['koi_model_snr'],prad=k['koi_prad'],sol=st,sig=round(sig,1),gof=g,P_b=round(P,3),e=round(e,3),m1=round(m1,2),m2=round(m2,2),PS=round(PS,2),PP=round(PP,1),good=good,zone=z))
-w=csv.DictWriter(open(N+'/data/context.csv','w'),fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+for f,q in(('selection_all',rows),('selection_candidates',[r for r in rows if r['good'] and r['disp']=='CANDIDATE'])):
+    w=csv.DictWriter(open(f'{N}/data/{f}.csv','w'),fieldnames=list(rows[0]),lineterminator='\n'); w.writeheader(); w.writerows(q)
 print('All KOIs with a DR4 orbit row:',len({r['koi'] for r in rows}),'hosts',len({r['kepid'] for r in rows}))
 for d in('CONFIRMED','CANDIDATE','FALSE POSITIVE'):
     R=[r for r in rows if r['good'] and r['disp']==d]; b=collections.defaultdict(set)

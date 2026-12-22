@@ -1,11 +1,11 @@
-"""python3 -I rvtest.py NOTEDIR : do RVS epoch velocities follow the astrometric ephemeris? weighted signed-K fit, F-test and 20000 permutations"""
+"""python3 -I rvtest.py REPODIR : do RVS epoch velocities follow the astrometric ephemeris? weighted signed-K fit, F-test and 20000 permutations of (velocity, error) pairs over the observing times"""
 import sys,json,glob,types,re,numpy as np,csv
 from scipy.stats import f as Fd
 N=sys.argv[1]; src=open(N+'/scripts/epoch_fit.py').read().split("for line in open(os.path.join(D, 'ids.txt'))")[0]; sys.argv=['x',N]; exec(src)
-out=[]
+out=[]; LISTED={r['gaia_dr4'] for r in csv.DictReader(open(N+'/data/inputs.csv')) if r['listed']=='1'}
 for f in sorted(glob.glob(N+'/data/fit/*.json')):
     d=json.load(open(f)); 
-    if d['nrv']<9: continue
+    if d['nrv']<9 or d['sid'] not in LISTED: continue
     t,v,s=rvload(f"{N}/data/epoch/EPOCH_PARAMETERS_RVS_SINGLE_{d['sid']}.csv"); a=Ast(load_ast(f"{N}/data/epoch/EPOCH_ASTROMETRY_{d['sid']}.csv"))
     # phase: refine at stored P,e
     c,P,e,ph=min(refine(a,d['P'],min(d['e'],.95),q) for q in np.arange(0,6.28,.5)); x,_=a.lin(P,e,ph); a0,inc,w=campbell(*x[5:9]); g=rvcurve(t,P,e,ph,w)

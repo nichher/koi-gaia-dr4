@@ -1,6 +1,6 @@
-/* Restricted 3-body stability. stdin: id Pb eb m_host m_other Pp cos_im w_b phase_p phase_b node_seed ; argv[1]=N binary orbits
-   Frame centred on host; binary Kepler orbit exact; planet = test particle, circular start, DOP853-like accuracy via RKF7(8)? uses DP5(4), rtol 1e-8.
-   Fails if r > 2 a_b(1+e_b) or r < 0.01 au, or the planet comes within 0.01 au of the companion. Output: id survived(0/1) t_end/Pb */
+/* Restricted 3-body stability. stdin: id Pb eb m_host m_other Pp cos_im w_b phase_p phase_b node ; argv[1]=N binary orbits
+   Frame centred on the host; the binary stays on a fixed Kepler orbit; the planet is massless and starts on a circular orbit whose size follows from Pp and m_host alone.
+   Dormand-Prince 5(4), adaptive step, relative tolerance 1e-8. Lost if r > 2 a_b(1+e_b), or if it comes within 0.01 au of either star. Output: id survived(0/1) t_end/Pb */
 #include <stdio.h>
 #include <stdlib.h>
 #include <math.h>
