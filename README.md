@@ -6,9 +6,11 @@ NASA's cumulative KOI table still lists these 19 Kepler signals as planet candid
 
 **What this does not show.** The result depends on the Gaia orbits being right and complete. Even then a signal could be a transit on a third star or a false alarm, and this work does not say which. Planets starting on circular orbits and at eccentricities 0.2, 0.4 and 0.6 were tested, nothing else. No confirmed Kepler planet has a host with a usable Gaia orbit, so there is no positive control. Eight of the 19 had already been rejected or set aside by Lissauer et al. (2024).
 
+**The paper:** [Nineteen Kepler Planet Candidates in the Dynamically Unstable Period Range of Gaia DR4 Binaries](paper/Nineteen_Kepler_candidates_Gaia_DR4_binaries.pdf) (PDF, 3 pages; [LaTeX source](paper/paper.tex)).
+
 **The list:** [`results.csv`](results.csv), 19 KOIs, one row each.
 
-Status: 2026-12-22, not submitted and not peer reviewed. By Nicholas Hernandez. Code and text were produced with Claude (Anthropic) under the author's direction, and no professional astronomer has reviewed them. Corrections are welcome: please open an issue.
+Status: 2026-12-23, published here only, not peer reviewed. By Nicholas Hernandez. Code and text were produced with Claude (Anthropic) under the author's direction, and no professional astronomer has reviewed them. Corrections are welcome: please open an issue.
 
 ## Related work
 - Wang et al. (2015, ApJ 815, 127) made the same argument for one object, KOI-1168.01.

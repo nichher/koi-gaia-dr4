@@ -1,0 +1,72 @@
+\documentclass[RNAAS]{aastex631}
+\newcommand{\gaia}{\textit{Gaia}}
+\newcommand{\kepler}{\textit{Kepler}}
+\begin{document}
+\title{Nineteen Kepler Planet Candidates in the Dynamically Unstable Period Range of Gaia DR4 Binaries}
+\author[0009-0006-0642-0016]{Nicholas Hernandez}
+\affiliation{Independent Researcher}
+\email{nicholascraighernandez@gmail.com}
+
+\begin{abstract}
+This report is not peer reviewed; corrections are welcome. 
+A planet in a binary needs a period short enough to stay with one star or long enough to circle both. I checked every Kepler Object of Interest (KOI) whose host has a well-measured \gaia\ DR4 orbit. Nineteen listed planet candidates have periods between the two limits. In three-body integrations of transiting planets that start on circular orbits, at most 2.4\% of 1000 stay with either star for 1000 binary periods. Eccentric starts do no better. \gaia\ epoch velocities support the binary in ten of the fifteen systems I could test. If the \gaia\ orbits are right, these signals are probably not planets of either star. They could be transits on another star or false alarms, or the \gaia\ orbit could be wrong or incomplete. Eight of the nineteen had already been rejected or set aside.
+\end{abstract}
+
+\keywords{Astrometric binary stars (79) --- Exoplanet dynamics (490) --- Transit photometry (1709)}
+
+\section{Method}
+\gaia\ binaries with the \emph{same} period as a transit candidate reveal eclipsing binaries \citep{tarrants2023,ake2026,chini2026}. I look for binaries with a different period, as \citet{wang2015} did for KOI-1168.01.
+
+I took DR4 orbits \citep{brown2026,arenou2026} for hosts in the NASA Exoplanet Archive cumulative KOI table (2026 December 19). I kept \texttt{Orbital} and \texttt{AstroSpectroSB1} solutions with significance above 10 and goodness of fit $F_2<15$, and spectroscopic orbits with significance above 10. Of the 54 candidates left, I set aside six within 2\% of the binary period, half of it, or twice it. Of the rest, 24 lie between the nominal limits. Listed orbits have $F_2<4$ except KOI-6108 (11.2).
+
+I refit the epoch astrometry with one Keplerian orbit, without using the catalog solution. The 15--8000 d search brackets every catalog period (72--1934 d) and reaches four times the data span. It recovers those periods to within 3\%. I use DR4 values for KOI-4388 (spectroscopic orbit) and KOI-7938, where one orbit fits the astrometry poorly.
+
+For each system I drew 4000 binaries, with periods and eccentricities from the fit and masses uniform over the ranges in Table~\ref{tab:main}. All 4000 set the analytic limits of \citet{holman1999}. The first 1000 are also integrated, once with a planet around each star. I list a candidate if its period lies between the circumstellar limit (the larger of the two stars') and the circumbinary limit in every draw, and at most 5\% of planets survive around either star. The 5\% is my choice, set after a first run of 200 planets per star, not a physical boundary. Any value from 2.4\% to 18\% gives the same list.
+
+The analytic limits assume coplanar prograde orbits; the integrations cover other geometries. The binary keeps a fixed Keplerian orbit at its \gaia\ inclination, and the planet is massless. It starts on a circular, edge-on orbit, whose size follows from the KOI period and its host's mass alone. The node, phases, and binary apsidal angle are random, so about half are retrograde. A planet survives if, for 1000 binary periods, it stays within twice the binary's apastron distance and never within 0.01 au of either star. The integrator is an adaptive fifth-order Runge--Kutta scheme (relative tolerance $10^{-8}$). In five test binaries it loses most planets beyond 1.0--1.6 times the Holman--Wiegert distance.
+
+I fitted an amplitude of either sign to the epoch velocities (30--47 per system), weighted by their errors, at the astrometric ephemeris. I compared the drop in $\chi^2$ with 20,000 permutations of the velocities with their errors, or of the normalized residuals for KOI-6108 and KOI-7938. Swapping the two schemes changes no verdict.
+
+\section{Result}
+Table~\ref{tab:main} lists the nineteen. Every KOI period is at least 1.67 times the 97.5th percentile of the circumstellar limit, and shorter than the binary period, so none can be circumbinary. The weakest case is KOI-7750.01, with 24 of 1000 survivors around one star. The one-sided 95\% binomial limit is 3.4\%, or 4.2\% Bonferroni-corrected for 38 star-by-star trials. Its period is also a third of the binary's within the errors, perhaps by chance.
+
+Survivors fall from at most 9\% after 100 binary periods to 4.5\% after 300 and 1.5\% after 3000. Planets starting with eccentricity 0.2, 0.4, or 0.6 (200 per star each) survive in at most 2\% of trials. Tilting the binaries by two errors toward edge-on, or tightening the tolerance to $10^{-10}$, gives at most 3\%.
+
+The velocity amplitude is significant in ten of fifteen systems ($p\leq0.0012$; the Bonferroni threshold for fifteen tests is 0.0033). It is then 0.8--1.1 times the value expected if the companion is dark, which I assume. In KOI-6108 it appears only after removing the 9.38 d orbit of an inner pair, treated as one body.
+
+Five others lie between the nominal limits but are not listed. KOI-5262.01, 5925.01, and 6216.01 have too many survivors. KOI-6542.01 has one third of its host's 2.66 d period, probably a harmonic. KOI-7281.01 could orbit the outer star of a triple.
+
+\citet{lissauer2024} had rejected seven of the nineteen for low signal-to-noise and flagged KOI-8046.01 as too large. Six have DR25 scores: five between 0.32 and 0.53, and KOI-4388.02 (0.998), on a known 71.76 d eclipsing binary \citep{kirk2016}.
+
+\section{Limits}
+The result fails for any \gaia\ orbit that is wrong or incomplete, and it covers only the starting orbits I tried. Survival fractions are not planet probabilities. No confirmed planet's host passes my orbit cuts, so there is no positive control. The orbits of KOI-5389 and KOI-5890 are about as long as the data span. Velocities do not confirm five systems and are too few for four.
+
+Even with correct orbits, a signal may be a false alarm or a transit on a third star. KOI-6605 and KOI-7938 have imaged neighbors at $2\farcs6$ and $0\farcs4$, and the DR25 centroids of KOI-7938.01 and KOI-8085.01 are offset by $2\farcs3\pm0\farcs9$ and $2\farcs4\pm0\farcs6$. I did not search uniformly for others. Occurrence-rate studies should not count these nineteen as planets of their catalogued hosts.
+
+\begin{deluxetable*}{lrrrcrcccrccc}
+\tabletypesize{\footnotesize}
+\tablecaption{KOIs between the stability limits of a \gaia\ DR4 binary\label{tab:main}}
+\tablehead{\colhead{KOI} & \colhead{KIC} & \colhead{$P_{\rm KOI}$} & \colhead{$P_{\rm b}$} & \colhead{$e_{\rm b}$} & \colhead{$i_{\rm b}$} & \colhead{$M_A$} & \colhead{$M_B$} & \colhead{$P_{\rm max}$} & \colhead{$P_{\rm min}$} & \colhead{$N_A,N_B$} & \colhead{$p_{\rm RV}$} & \colhead{L24}\\ \colhead{} & \colhead{} & \colhead{(d)} & \colhead{(d)} & \colhead{} & \colhead{(deg)} & \colhead{($M_\odot$)} & \colhead{($M_\odot$)} & \colhead{(d)} & \colhead{(d)} & \colhead{} & \colhead{} & \colhead{}}
+\startdata
+\input{../table.tex}
+\enddata
+\tablecomments{$M_B\leq M_A$, except in KOI-6108. $P_{\rm max}$: circumstellar limit, 97.5th percentile. $P_{\rm min}$: circumbinary limit, 2.5th percentile. $N$: survivors of 1000 around each star. $p_{\rm RV}$: permutation $p$-value of the velocity amplitude. L24: \citet{lissauer2024} status (P candidate, S low signal, R large).}
+\end{deluxetable*}
+
+\begin{acknowledgments}
+This work uses data from the ESA mission \gaia, processed by the \gaia\ DPAC, and from the NASA Exoplanet Archive and ExoFOP. Claude (Anthropic), an AI assistant, produced code and text under my direction; I am responsible for the content. Code, seeds, and results: doi:10.5281/zenodo.25536102.
+\end{acknowledgments}
+\software{NumPy, SciPy}
+
+\begin{thebibliography}{}
+\bibitem[Ake(2026)]{ake2026} Ake, C. 2026, kepler-gaia-dr4, Zenodo, doi:10.5281/zenodo.25263725
+\bibitem[Arenou et~al.(2026)]{arenou2026} Arenou, F., Panuzzo, P., Leclerc, N., et al. 2026, arXiv:2612.04623
+\bibitem[Brown et~al.(2026)]{brown2026} Gaia Collaboration, Brown, A.~G.~A., Vallenari, A., et al. 2026, A\&A, doi:10.1051/0004-6361/202663679
+\bibitem[Chini(2026)]{chini2026} Chini, D. 2026, kepler-koi-gaia-dr4, \url{https://github.com/dougchini/kepler-koi-gaia-dr4}
+\bibitem[Holman \& Wiegert(1999)]{holman1999} Holman, M.~J., \& Wiegert, P.~A. 1999, AJ, 117, 621
+\bibitem[Kirk et~al.(2016)]{kirk2016} Kirk, B., Conroy, K., Pr\v{s}a, A., et al. 2016, AJ, 151, 68
+\bibitem[Lissauer et~al.(2024)]{lissauer2024} Lissauer, J.~J., Rowe, J.~F., Jontof-Hutter, D., et al. 2024, PSJ, 5, 152
+\bibitem[Tarrants \& Mendes(2023)]{tarrants2023} Tarrants, T.~W., \& Mendes, E.~O. 2023, arXiv:2310.12380
+\bibitem[Wang et~al.(2015)]{wang2015} Wang, J., Fischer, D.~A., Barclay, T., et al. 2015, ApJ, 815, 127
+\end{thebibliography}
+\end{document}
