@@ -1,8 +1,8 @@
 # Kepler candidates in the unstable period range of Gaia DR4 binaries
 
-[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25536102-blue)](https://doi.org/10.5281/zenodo.25536102)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25536101-blue)](https://doi.org/10.5281/zenodo.25536101)
 
-The DOI above is that of version 1.1.0 (list, data and code). Version 1.2.0 adds the paper to the archive; nothing else changed.
+The DOI above covers all versions and leads to the latest. Version 1.2.0 (with the paper): [10.5281/zenodo.25761615](https://doi.org/10.5281/zenodo.25761615). Version 1.1.0 (list, data and code, the same as in 1.2.0): [10.5281/zenodo.25536102](https://doi.org/10.5281/zenodo.25536102).
 
 NASA's cumulative KOI table still lists these 19 Kepler signals as planet candidates. Gaia DR4 shows that each host is a binary star, and that the candidate's period falls where a planet should not last: too long to stay with one star, too short to circle both. If the Gaia orbits are right, these signals are unlikely to be planets of either star in the binary.
 
