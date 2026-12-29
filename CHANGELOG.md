@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0 (2026-12-29)
+The list of 19, the data and the code are unchanged.
+
+### Added
+- `paper/`: the paper as PDF and LaTeX source. It has been in the repository since 22 December, but was added after 1.1.0 was archived. This release puts it in the Zenodo record.
+
 ## 1.1.0 (2026-12-22)
 The list of 19 is unchanged. A full rerun gave identical orbit fits, limits, survivor counts and velocity tests on the same machine.
 
